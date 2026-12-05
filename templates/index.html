@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morse Code Translator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div id="hearts-container" class="hearts-container" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-text">
+          <h1>Morse Code Translator</h1>
+          <p class="subtitle">Decode Morse. Encode English. Communicate Without Limits.</p>
+        </div>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">&#127769;</span>
+          <span class="theme-toggle-text">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="mode-switcher" role="group" aria-label="Conversion mode">
+        <button
+          id="mode-morse-to-english"
+          class="mode-btn active"
+          type="button"
+          aria-pressed="true"
+        >
+          Morse &rarr; English
+        </button>
+        <button
+          id="mode-english-to-morse"
+          class="mode-btn"
+          type="button"
+          aria-pressed="false"
+        >
+          English &rarr; Morse
+        </button>
+      </section>
+
+      <section class="translator-card">
+        <div class="text-panel">
+          <div class="panel-heading">
+            <label for="input-text">Enter Text or Morse Code</label>
+            <span class="counters">
+              <span id="input-char-count">Characters: 0</span>
+              <span id="input-word-count">Words: 0</span>
+            </span>
+          </div>
+          <textarea
+            id="input-text"
+            placeholder="Type English text or Morse code here..."
+            aria-label="Enter text or Morse code"
+            maxlength="5000"
+          ></textarea>
+        </div>
+
+        <div class="action-bar">
+          <button id="convert-btn" class="btn btn-primary" type="button">
+            Convert
+          </button>
+          <button id="swap-btn" class="btn btn-secondary" type="button" aria-label="Swap input and output, and switch mode">
+            &#8646; Swap
+          </button>
+          <button id="clear-btn" class="btn btn-secondary" type="button">
+            Clear
+          </button>
+        </div>
+
+        <div id="error-message" class="error-message" role="alert" aria-live="assertive"></div>
+
+        <div class="text-panel">
+          <div class="panel-heading">
+            <label for="output-text">Converted Result</label>
+            <span class="counters">
+              <span id="output-char-count">Characters: 0</span>
+              <span id="output-word-count">Words: 0</span>
+            </span>
+          </div>
+          <textarea
+            id="output-text"
+            readonly
+            aria-label="Converted result"
+            placeholder="Your converted result will appear here..."
+          ></textarea>
+        </div>
+
+        <div class="action-bar">
+          <button id="copy-btn" class="btn btn-secondary" type="button">
+            Copy Result
+          </button>
+          <button id="play-btn" class="btn btn-secondary" type="button" disabled aria-label="Play Morse code as sound">
+            &#9658; Play Morse Sound
+          </button>
+          <button id="stop-btn" class="btn btn-secondary" type="button" disabled aria-label="Stop Morse code sound">
+            &#9632; Stop
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with Flask, HTML, CSS &amp; vanilla JavaScript.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
